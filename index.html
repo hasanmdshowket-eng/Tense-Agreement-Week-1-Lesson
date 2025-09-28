@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASMO Prep — Week 1 (Tense & Agreement) — FINAL</title>
+<meta name="color-scheme" content="dark light" />
+<style>
+  :root{
+    --bg:#0e1020; --panel:#10172a; --panel2:#0b1220;
+    --ink:#ececff; --muted:#a5b4fc; --brand:#7c4dff; --brand2:#a78bfa;
+    --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+    --shadow:0 12px 30px rgba(0,0,0,.35); --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:"Times New Roman", Georgia, serif; color:var(--ink);
+    background: radial-gradient(900px 520px at 0% -10%, #1f1b4b 0%, transparent 60%),
+               radial-gradient(700px 480px at 100% 0%, #0b4a6f 0%, transparent 60%),
+               var(--bg);
+  }
+  .wrap{max-width:1100px;margin:28px auto;padding:0 16px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.05));
+        border:1px solid rgba(255,255,255,.14); box-shadow:var(--shadow);
+        border-radius:var(--r); padding:24px}
+  h1,h2,h3{margin:10px 0 14px}
+  h1{font-size:clamp(26px,4vw,40px); text-align:center}
+  h2{font-size:clamp(18px,2.4vw,28px)} h3{font-size:clamp(16px,2vw,22px)}
+  p{line-height:1.6}
+  .row{display:flex; gap:16px; flex-wrap:wrap} .row>.col{flex:1 1 260px}
+  label{display:block; font-weight:700; margin-bottom:6px}
+  input[type="text"], select, textarea{
+    width:100%; padding:12px 14px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.18); background:var(--panel); color:var(--ink)
+  }
+  textarea{min-height:120px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+       padding:12px 16px; border-radius:14px; border:1px solid transparent;
+       background:var(--brand); color:#fff; font-weight:700; cursor:pointer}
+  .btn.secondary{background:transparent; border-color:rgba(255,255,255,.24)}
+  .btn.ghost{background:#1f2937}
+  .tabs{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0}
+  .tab{padding:10px 14px; border-radius:999px; background:#1f2340; color:#dcdcff;
+       border:1px solid rgba(255,255,255,.12); cursor:pointer; user-select:none}
+  .tab.active{background:var(--brand); color:white}
+  .section{display:none} .section.active{display:block}
+  .quiz-item{padding:16px; border-radius:14px; background:var(--panel2);
+             border:1px solid rgba(255,255,255,.12); margin-bottom:14px}
+  .badge{display:inline-block; padding:4px 10px; border-radius:999px;
+         background:#0b1220; color:#c7d2fe; border:1px solid rgba(255,255,255,.18);
+         font-size:12px; font-weight:700; letter-spacing:.2px}
+  .feedback{margin-top:8px; font-weight:700}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .muted{color:var(--muted)}
+  table{width:100%; border-collapse:separate; border-spacing:0}
+  th,td{padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.12)}
+  th{background:rgba(255,255,255,.06); text-align:left}
+  .pill{padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.08)}
+  details{background:var(--panel2); border:1px solid rgba(255,255,255,.12);
+          padding:14px; border-radius:12px}
+  summary{cursor:pointer; font-weight:700}
+  .small{font-size:13px}
+  .note{border-left:4px solid var(--brand2); padding:8px 12px;
+        background:rgba(167,139,250,.12); border-radius:12px}
+  /* slides */
+  .slides{position:relative; min-height:320px}
+  .slide{display:none} .slide.active{display:block}
+  .emoji{font-size:clamp(24px,4vw,42px); line-height:1}
+  .slideBox{display:grid; grid-template-columns: 90px 1fr; gap:16px; align-items:center}
+  .chipbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+  .chip{font-size:12px; padding:6px 10px; border-radius:999px; background:#182043; border:1px solid rgba(255,255,255,.14)}
+  .bar{height:8px; background:#1f2340; border-radius:999px; overflow:hidden; margin:10px 0}
+  .bar>div{height:100%; width:0; background:linear-gradient(90deg,#7c4dff,#22d3ee); transition:width .25s ease}
+  .refs a{color:#c7d2fe}
+  /* error log (hidden unless error) */
+  #errorLog{display:none; white-space:pre-wrap; background:#371717; color:#ffdede; padding:10px; border-radius:10px; margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>ASMO Prep — Week 1: Tense & Agreement ✅</h1>
+    <p class="note">Targets: (1) Choose the correct tense from time clues. (2) Use singular agreement after <em>each/every</em>. (3) Pattern: <strong>Unless + present → result will</strong>.</p>
+
+    <div class="row">
+      <div class="col"><label for="studentName">Student Name</label><input id="studentName" type="text" placeholder="e.g., Suchada Boonmee"/></div>
+      <div class="col"><label for="studentNo">Student Number</label><input id="studentNo" type="text" placeholder="e.g., 17"/></div>
+      <div class="col"><label for="grade">Grade</label><input id="grade" type="text" value="High School"/></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-target="show">Presentation</div>
+      <div class="tab" data-target="quiz">Pop Quiz</div>
+      <div class="tab" data-target="open">Open-ended</div>
+      <div class="tab" data-target="hands">Hands-on Activity</div>
+      <div class="tab" data-target="report">Grading Report</div>
+    </div>
+
+    <!-- PRESENTATION -->
+    <section id="show" class="section active" aria-live="polite">
+      <h2>Presentation</h2>
+      <div class="chipbar" aria-hidden="true">
+        <span class="chip">⏱️ Tenses & Time</span>
+        <span class="chip">🧠 Agreement</span>
+        <span class="chip">🔁 Conditionals</span>
+        <span class="chip">👀 Signal Words</span>
+      </div>
+      <div class="slides" id="slides"><!-- JS inserts 20 slides here --></div>
+      <div class="bar"><div id="barFill"></div></div>
+      <div style="display:flex; gap:10px; align-items:center">
+        <button class="btn secondary" type="button" id="prevSlide">← Previous</button>
+        <span id="slideCount" class="muted"></span>
+        <button class="btn" type="button" id="nextSlide">Next →</button>
+        <button class="btn secondary" type="button" id="downloadSlides">Download Study Notes (.doc)</button>
+      </div>
+      <details class="refs" style="margin-top:14px">
+        <summary>References</summary>
+        <ol class="small">
+          <li>Purdue OWL — Grammar: <a href="https://owl.purdue.edu/owl/general_writing/grammar/index.html" target="_blank">owl.purdue.edu</a></li>
+          <li>Cambridge Grammar: <a href="https://dictionary.cambridge.org/grammar/british-grammar/" target="_blank">dictionary.cambridge.org</a></li>
+          <li>Oxford — Practical English Usage: <a href="https://www.oxfordlearnersdictionaries.com/grammar/practical-english-usage" target="_blank">oxfordlearnersdictionaries.com</a></li>
+          <li>British Council — LearnEnglish: <a href="https://learnenglish.britishcouncil.org/grammar" target="_blank">learnenglish.britishcouncil.org</a></li>
+        </ol>
+      </details>
+      <pre id="errorLog" aria-live="assertive"></pre>
+    </section>
+
+    <!-- POP QUIZ -->
+    <section id="quiz" class="section">
+      <h2>Pop Quiz (20 items)</h2>
+      <p class="muted small">Q1-5: facts/knowledge · Q6-10: True/False · Q11-15: Matching · Q16-20: context/analysis</p>
+      <div id="quizBox"><!-- JS injects 20 items --></div>
+      <div style="display:flex; gap:10px">
+        <button class="btn" type="button" id="submitQuiz">Submit & Grade</button>
+        <button class="btn secondary" type="button" id="resetQuiz">Reset</button>
+        <button class="btn secondary" type="button" id="downloadKey">Download Answer Key (.doc)</button>
+      </div>
+      <div id="quizFeedback" class="feedback" aria-live="polite"></div>
+      <details style="margin-top:12px" open>
+        <summary>Answer keys + explanations</summary>
+        <div id="explanations"></div>
+      </details>
+    </section>
+
+    <!-- OPEN-ENDED -->
+    <section id="open" class="section">
+      <h2>Open-ended Questions (10)</h2>
+      <div id="openBox"></div>
+      <div style="display:flex; gap:10px">
+        <button class="btn" type="button" id="saveOpen">Save Answers</button>
+        <button class="btn secondary" type="button" id="clearOpen">Clear</button>
+      </div>
+      <p id="openFeedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- HANDS-ON -->
+    <section id="hands" class="section">
+      <h2>Hands-on Activity: Tense Timeline & Agreement Fixer</h2>
+      <h3>Part A — Timeline Lab</h3>
+      <p>Choose the best tense for the time clue, then write a full sentence.</p>
+      <div id="labBox"></div>
+      <h3>Part B — Agreement Fixer</h3>
+      <div id="agreeBox"></div>
+      <div style="margin-top:10px; display:flex; gap:10px">
+        <button class="btn" type="button" id="checkHands">Check Activity</button>
+        <button class="btn secondary" type="button" id="resetHands">Reset Activity</button>
+      </div>
+      <p id="handsFeedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- REPORT -->
+    <section id="report" class="section">
+      <h2 style="text-align:center">Grading Report</h2>
+      <div class="card" style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18)">
+        <p><strong>Student Name:</strong> <span id="rName">N/A</span></p>
+        <p><strong>Student Number:</strong> <span id="rNo">N/A</span></p>
+        <p><strong>Grade:</strong> <span id="rGrade">N/A</span></p>
+        <p><strong>Report Date:</strong> <span id="rDate"></span></p>
+        <table>
+          <thead><tr><th>Activity</th><th>Score / Status</th><th>Percentage</th></tr></thead>
+          <tbody id="reportBody">
+            <tr><td colspan="3">No quiz data available.</td></tr>
+            <tr><td colspan="3">No open-ended answers saved.</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px; display:flex; gap:10px">
+          <button class="btn" type="button" id="downloadDoc">Download Grading Report (.doc)</button>
+          <button class="btn" type="button" id="downloadCSV">Download CSV</button>
+          <button class="btn ghost" type="button" id="resetAll">Reset All Data</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function now(){return new Date().toLocaleString()}
+function dl(name,mime,content){
+  var blob=new Blob([content],{type:mime});
+  var url=URL.createObjectURL(blob); var a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+}
+function save(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }
+
+/* ---------- data (slides, quiz, etc.) ---------- */
+var SLIDES=[
+  {t:'Welcome & Objectives 🗺️', b:['Choose tense from time clues ⏱️','Use singular agreement after <em>each/every</em> 👤','Pattern: <strong>Unless + present → result will</strong> ✅'],
+   n:['We’ll select tenses using time signals and keep verbs in agreement with subjects.',
+      'Explaining the rule out loud before answering speeds you up on Olympiad items.']},
+  {t:'Timeline Overview ⏰', b:['Past ←—— Now ——→ Future','Read time words to pick tense.'],
+   n:['Mark the time word first (e.g., yesterday, by 2030, since 2019).',
+      'Your tense must match that timeline.']},
+  {t:'Simple Past ✅', b:['Finished at a definite past time: <em>yesterday/last year/at 9 p.m.</em>','Example: <strong>She finished</strong> at 9 p.m.'],
+   n:['Form: V2 or -ed. Use with finished times: last night, in 2023, at 7 a.m.',
+      'Avoid present perfect with finished times like “yesterday.”']},
+  {t:'Past Continuous 🔄', b:['Action in progress when another past action happened (<em>while/when</em>)','We <strong>were eating</strong> when the lights went out.'],
+   n:['Form: was/were + -ing.','Use for background action; a simple past event interrupts it.']},
+  {t:'Past Perfect ⏮️', b:['Earlier past before a later past event (<em>by the time</em>)','They <strong>had left</strong> before I arrived.'],
+   n:['Form: had + V3.','Requires two past points: earlier (past perfect) + later (past simple).']},
+  {t:'Present Perfect 🔗', b:['From past to now: <em>since/for/already/ever</em>','She <strong>has lived</strong> here since 2019.'],
+   n:['Form: have/has + V3.','Avoid finished time words; use with since/for, just/already/ever/never.']},
+  {t:'Future with <em>by</em> 🕒', b:['Deadline → completion: <em>by next week</em>','We <strong>will have finished</strong> by Friday.'],
+   n:['Future perfect = will have + V3 for completion before a deadline.']},
+  {t:'Future Simple ▶️', b:['Decisions/promises/predictions','I <strong>will call</strong> you tonight.'],
+   n:['Use “will” for promises, offers, or neutral predictions.']},
+  {t:'No <em>will</em> in time clauses 🚫', b:['Use present after <em>when/after/as soon as</em>','When I <strong>arrive</strong>, I <strong>will call</strong>.'],
+   n:['Time clause uses present; main clause takes “will.”']},
+  {t:'Agreement with <em>each/every</em> 👤', b:['Treat as singular subjects','<strong>Each student has</strong> a book.'],
+   n:['Singular verb (has/does/was). Often singular pronoun (his or her).']},
+  {t:'Either/Or & Neither/Nor ⚖️', b:['Verb agrees with the nearer subject','Either the teachers or the <strong>principal approves</strong>.'],
+   n:['Look at the noun closest to the verb and match it.']},
+  {t:'A lot of / Amount nouns 🧺', b:['<em>effort, homework, harm</em> → singular idea','<strong>A lot of effort goes</strong> into the project.'],
+   n:['Mass/uncountable nouns take singular verbs (goes, is).']},
+  {t:'Irregular Past “put” 🧩', b:['Past of <em>put</em> is <em>put</em>. Do not change.'],
+   n:['Common no-change pasts: put, cut, set, cost.']},
+  {t:'Unless 🔁', b:['Unless + present → result will','Unless you practise, you will not improve.'],
+   n:['“Unless” means “if not.” Avoid double negatives (✗ unless you don’t).']},
+  {t:'Signal Words 👀', b:['last / ago / yesterday → simple past','since / for → present perfect','by + future time → future perfect'],
+   n:['Finished past → past simple; ongoing-to-now → present perfect; deadline → future perfect.']},
+  {t:'Mini Pattern Map 🗺️', b:['<em>when</em> + present, <em>will</em> + base','<em>by the time</em> + past, <em>had</em> + V3'],
+   n:['Memorize these skeletons; plug in verbs after spotting the signal.']},
+  {t:'Common Traps ⚠️', b:['Although …, … (no <em>but</em>)','Each of the members <strong>has</strong>…','Don’t pair past perfect with “yesterday”.'],
+   n:['Correct: Although it was late, we stayed (no “but”).','“Each of the” keeps a singular verb.']},
+  {t:'Proof Habit 🖊️', b:['Underline the time word before answering.','Say the rule → then choose.'],
+   n:['Two-step check: time word → pattern → answer.']},
+  {t:'Micro-Drill 💡', b:['By 7 a.m. tomorrow → will <em>leave</em>','Since 2019 → <em>has studied</em>','When I arrived → <em>were eating</em>'],
+   n:['Speak your sentence to catch errors quickly.']},
+  {t:'You’ve got this! 🎉', b:['Aim for 80%+ on today’s quiz.','If < 80%, re-read Slides 14–18 and retry.'],
+   n:['Review wrong items by rule, not by number.']}
+];
+
+var QUIZ=[
+  {id:1,type:'mcq',q:"Last night at 9 p.m., I ____ my homework.",choices:['was finishing','finished','had finished','will finish'],answer:1,exp:"Clear past point → simple past 'finished'."},
+  {id:2,type:'mcq',q:"By morning, they ____ the mountain trail.",choices:['will reach','reach','reached','have reached'],answer:0,exp:"'By' + future time → simple future here."},
+  {id:3,type:'mcq',q:"When I got home, my parents ____ dinner.",choices:['cooked','were cooking','had cooked','have cooked'],answer:1,exp:"Background in progress → past continuous."},
+  {id:4,type:'mcq',q:"Each of the students ____ a dictionary.",choices:['have','has','are having','have had'],answer:1,exp:"'Each' takes singular verb 'has'."},
+  {id:5,type:'mcq',q:"A lot of effort ____ into the project.",choices:['go','goes','are going','have gone'],answer:1,exp:"Collocation: 'effort goes into'."},
+  {id:6,type:'tf',q:"Use past perfect for a single finished action with a time like 'yesterday'.",answer:false,exp:"Past simple suits a finished time; past perfect needs an earlier past reference."},
+  {id:7,type:'tf',q:"'Unless' usually takes the present tense and the result clause uses 'will'.",answer:true,exp:"Unless + present, main clause will …"},
+  {id:8,type:'tf',q:"'Every' and 'each' take singular verbs.",answer:true,exp:"Yes: Every/Each student has …"},
+  {id:9,type:'tf',q:"We use 'will' after 'when' in future time clauses.",answer:false,exp:"Use present simple after 'when'."},
+  {id:10,type:'tf',q:"The verb 'put' changes form in the past simple.",answer:false,exp:"Past of 'put' is 'put'."},
+  {id:11,type:'match',q:"last weekend",options:['present simple','simple past','future perfect','present perfect','past continuous'],answer:1,exp:"'last weekend' → simple past."},
+  {id:12,type:'match',q:"by 2030",options:['present simple','simple past','future perfect','present perfect','past continuous'],answer:2,exp:"Deadline completion → future perfect."},
+  {id:13,type:'match',q:"when I arrived",options:['present simple','simple past','future perfect','present perfect','past continuous'],answer:4,exp:"Background action → past continuous."},
+  {id:14,type:'match',q:"since 2019",options:['present simple','simple past','future perfect','present perfect','past continuous'],answer:3,exp:"'since' + point → present perfect."},
+  {id:15,type:'match',q:"every Monday",options:['present simple','simple past','future perfect','present perfect','past continuous'],answer:0,exp:"Habit → present simple."},
+  {id:16,type:'mcq',q:"By the time the movie started, we ____ our seats.",choices:['found','had found','have found','were finding'],answer:1,exp:"Earlier past before another past → past perfect."},
+  {id:17,type:'mcq',q:"If you don't hurry, you ____ the bus.",choices:['miss','will miss','missed','would miss'],answer:1,exp:"Real condition (future result) → will + base."},
+  {id:18,type:'mcq',q:"The lights went out while we ____ dinner.",choices:['ate','were eating','had eaten','have eaten'],answer:1,exp:"Interrupted action → past continuous."},
+  {id:19,type:'mcq',q:"Either the teachers or the principal ____ the plan.",choices:['approve','approves','approve(s)','approved'],answer:1,exp:"Verb agrees with the nearer subject 'principal'."},
+  {id:20,type:'mcq',q:"Yesterday Ben read 18 pages. Today he plans to read 12 more. By tonight, how many pages will he have read?",choices:['18','12','30','24'],answer:2,exp:"18 + 12 = 30."}
+];
+
+var OPEN=[
+ 'Write one sentence in the simple past about yesterday. Underline the verb.',
+ 'Write one sentence in the past continuous showing an interruption (use "while").',
+ 'Rewrite: "Unless you practise, you will not improve" as an IF sentence.',
+ 'Use "by next week" in a sentence with the correct future tense.',
+ 'Fix the agreement: Each of the players <em>have</em> a new jersey.',
+ 'Create a sentence with present perfect using "since 2019".',
+ 'Write a sentence with a tag question in the past (positive main clause).',
+ 'Choose the correct verb: Either my notes or my teacher ___ (have/has) the answer.',
+ 'Use the verb "put" in the past simple in a sentence.',
+ 'Explain in one line when we use past perfect.'
+];
+
+var LAB=[
+  {clue:'by 7 a.m. tomorrow', expect:'future simple', hint:'will + base'},
+  {clue:'since last year', expect:'present perfect', hint:'have/has + V3'},
+  {clue:'when I arrived', expect:'past continuous', hint:'was/were + -ing'},
+  {clue:'by the time the show started', expect:'past perfect', hint:'had + V3'},
+  {clue:'every Monday', expect:'present simple', hint:'habit'}
+], TENSES=['present simple','present continuous','present perfect','past simple','past continuous','past perfect','future simple','future perfect'];
+
+var AGREE=[
+  {s:'Each of the players have new shoes.', options:['have','has'], key:'has'},
+  {s:'Every student know the rule.', options:['know','knows'], key:'knows'},
+  {s:'Neither the teachers nor the principal approve the budget.', options:['approve','approves'], key:'approves'},
+  {s:'A lot of effort go into this event.', options:['go','goes'], key:'goes'},
+  {s:'The team were winning when the lights went out.', options:['was','were'], key:'was'}
+];
+
+/* ---------- renderers ---------- */
+function renderSlides(){
+  var box=$('#slides'); box.innerHTML='';
+  var icons=['🗺️','⏰','✅','🔄','⏮️','🔗','🕒','▶️','🚫','👤','⚖️','🧺','🧩','🔁','👀','🗺️','⚠️','🖊️','💡','🎉'];
+  SLIDES.forEach(function(s,i){
+    var d=document.createElement('div'); d.className='slide'; if(i===0) d.classList.add('active');
+    d.innerHTML='<div class="quiz-item"><div class="slideBox">'+
+      '<div class="emoji" aria-hidden="true">'+icons[i]+'</div>'+
+      '<div><h3>'+s.t+'</h3><ul>'+s.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+      '<details style="margin-top:8px"><summary>📘 Study Notes</summary>'+
+        s.n.map(function(p){return '<p class="small">'+p+'</p>'}).join('')+
+      '</details></div></div></div>';
+    box.appendChild(d);
+  });
+  updateSlideUI();
+}
+var cur=0;
+function showSlide(i){ cur=(i+SLIDES.length)%SLIDES.length; $$('.slide').forEach(function(s,k){ s.classList.toggle('active',k===cur) }); updateSlideUI(); }
+function updateSlideUI(){ $('#slideCount').textContent='Slide '+(cur+1)+'/20'; $('#barFill').style.width=((cur+1)/SLIDES.length*100)+'%'; }
+
+function renderQuiz(){
+  var box=$('#quizBox'); box.innerHTML='';
+  QUIZ.forEach(function(it,i){
+    var c=document.createElement('div'); c.className='quiz-item';
+    var label='<span class="badge">Q'+(i+1)+'</span> ';
+    if(it.type==='mcq'){
+      c.innerHTML=label+'<strong>'+it.q+'</strong>'+
+        it.choices.map(function(ch,idx){return '<div><label><input type="radio" name="q'+it.id+'" value="'+idx+'"> '+String.fromCharCode(65+idx)+'. '+ch+'</label></div>'}).join('');
+    } else if(it.type==='tf'){
+      c.innerHTML=label+'<strong>'+it.q+'</strong>'+
+        '<div><label><input type="radio" name="q'+it.id+'" value="true"> True</label></div>'+
+        '<div><label><input type="radio" name="q'+it.id+'" value="false"> False</label></div>';
+    } else {
+      c.innerHTML=label+'<strong>Match the clue → best tense:</strong>'+
+        '<div style="margin-top:6px"><span class="pill">'+it.q+'</span></div>'+
+        '<div style="margin-top:8px"><select name="q'+it.id+'"><option value="">— select —</option>'+
+        it.options.map(function(o,j){return '<option value="'+j+'">'+o+'</option>'}).join('')+
+        '</select></div>';
+    }
+    box.appendChild(c);
+  });
+  $('#explanations').innerHTML = buildKeyTable();
+}
+function buildKeyTable(){
+  var rows = QUIZ.map(function(q){
+    var key = (q.type==='tf') ? (q.answer?'True':'False') :
+              (q.type==='match') ? q.options[q.answer] :
+              String.fromCharCode(65+q.answer)+'. '+q.choices[q.answer];
+    return '<tr><td>'+q.id+'</td><td>'+key+'</td><td>'+q.exp+'</td></tr>';
+  }).join('');
+  return '<table><thead><tr><th>#</th><th>Key</th><th>Explanation</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
+function renderOpen(){
+  var box=$('#openBox'); box.innerHTML='';
+  var saved=JSON.parse(load('w1_open')||'{}');
+  OPEN.forEach(function(q,i){
+    var id='o'+(i+1), d=document.createElement('div'); d.className='quiz-item';
+    d.innerHTML='<div class="badge">'+(i+1)+'</div> <strong style="margin-left:8px">'+q+'</strong>'+
+                '<textarea id="'+id+'" placeholder="Type here...">'+(saved[id]||'')+'</textarea>';
+    box.appendChild(d);
+  });
+}
+function renderLab(){
+  var box=$('#labBox'); box.innerHTML='';
+  LAB.forEach(function(t,i){
+    var d=document.createElement('div'); d.className='quiz-item';
+    d.innerHTML='<div class="badge">A'+(i+1)+'</div> Time clue: <strong>'+t.clue+'</strong>'+
+      '<div class="row" style="margin-top:8px">'+
+      '<div class="col"><label>Select tense</label><select id="labSel'+i+'"><option value="">—</option>'+TENSES.map(function(v){return '<option>'+v+'</option>'}).join('')+'</select></div>'+
+      '<div class="col"><label>Write your sentence</label><input id="labTxt'+i+'" type="text" placeholder="Type a full sentence..."></div></div>'+
+      '<div class="small muted">Hint: '+t.hint+'</div>';
+    box.appendChild(d);
+  });
+}
+function renderAgree(){
+  var box=$('#agreeBox'); box.innerHTML='';
+  AGREE.forEach(function(t,i){
+    var d=document.createElement('div'); d.className='quiz-item';
+    d.innerHTML='<div class="badge">B'+(i+1)+'</div> <span>'+t.s+'</span>'+
+      '<div style="margin-top:8px"><label>Fix the verb</label><select id="ag'+i+'">'+t.options.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select></div>';
+    box.appendChild(d);
+  });
+}
+function renderReport(){
+  $('#rName').textContent=load('w1_studentName')||$('#studentName').value||'N/A';
+  $('#rNo').textContent=load('w1_studentNo')||$('#studentNo').value||'N/A';
+  $('#rGrade').textContent=load('w1_grade')||$('#grade').value||'N/A';
+  $('#rDate').textContent=now();
+  var body=$('#reportBody'); body.innerHTML='';
+  var q=JSON.parse(load('w1_quiz')||'null'); if(q){ body.innerHTML+='<tr><td>Pop Quiz (20)</td><td>'+q.score+'/'+q.total+'</td><td>'+q.pct+'%</td></tr>'; }
+  else body.innerHTML+='<tr><td colspan="3">No quiz data available.</td></tr>';
+  var o=JSON.parse(load('w1_open')||'null');
+  if(o){ var ans=Object.keys(o).filter(function(k){return o[k]&&o[k].trim().length>0}).length; body.innerHTML+='<tr><td>Open-ended (10)</td><td>'+ans+'/10 saved</td><td>—</td></tr>'; }
+  else body.innerHTML+='<tr><td colspan="3">No open-ended answers saved.</td></tr>';
+  var h=JSON.parse(load('w1_hands')||'null'); if(h){ body.innerHTML+='<tr><td>Hands-on Activity</td><td>'+h.ok+'/'+h.total+'</td><td>'+h.pct+'%</td></tr>'; }
+}
+
+/* ---------- actions ---------- */
+function hookEvents(){
+  // tab switching
+  $$('#tabs .tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      $$('#tabs .tab').forEach(function(x){x.classList.remove('active')}); t.classList.add('active');
+      $$('.section').forEach(function(s){s.classList.remove('active')}); $('#'+t.dataset.target).classList.add('active');
+      if(t.dataset.target==='report') renderReport();
+    });
+  });
+  // identity save
+  ['studentName','studentNo','grade'].forEach(function(id){
+    var el=$('#'+id); el.value=load('w1_'+id)||el.value||'';
+    el.addEventListener('input', function(){ save('w1_'+id, el.value.trim()) });
+  });
+  // slides
+  $('#prevSlide').addEventListener('click', function(){ showSlide(cur-1) });
+  $('#nextSlide').addEventListener('click', function(){ showSlide(cur+1) });
+  $('#downloadSlides').addEventListener('click', function(){
+    var html='<h2>ASMO Prep — Week 1 Study Notes (Slides)</h2>';
+    SLIDES.forEach(function(s,i){ html+='<h3>'+(i+1)+'. '+s.t+'</h3><ul>'+s.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><h4>Study Notes</h4>'+s.n.map(function(p){return '<p>'+p+'</p>'}).join(''); });
+    dl('Week1_Study_Notes.doc','application/msword','<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>'+html+'</body></html>');
+  });
+  // quiz
+  $('#resetQuiz').addEventListener('click', function(){ renderQuiz(); $('#quizFeedback').textContent=''; save('w1_quiz','') });
+  $('#submitQuiz').addEventListener('click', function(){
+    var correct=0;
+    QUIZ.forEach(function(item){
+      var name='q'+item.id, v;
+      if(item.type==='mcq'){
+        v = $$('input[name='+name+']:checked').map(function(r){return +r.value})[0];
+        if(v===item.answer) correct++;
+      } else if(item.type==='tf'){
+        v = $$('input[name='+name+']:checked').map(function(r){return r.value})[0];
+        if(typeof v!=='undefined' && (v==='true')===item.answer) correct++;
+      } else {
+        var sel=$('select[name='+name+']'); v=sel.value===''?null:+sel.value;
+        if(v===item.answer) correct++;
+      }
+    });
+    var pct=Math.round(correct/QUIZ.length*100);
+    $('#quizFeedback').innerHTML='<span class="'+(pct>=80?'ok':'bad')+'">Score: '+correct+'/'+QUIZ.length+' ('+pct+'%)</span>';
+    save('w1_quiz', JSON.stringify({score:correct,total:QUIZ.length,pct:pct,time:now()}));
+  });
+  $('#downloadKey').addEventListener('click', function(){
+    dl('Week1_Answer_Key.doc','application/msword','<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><h2>Week 1 — Pop Quiz Answer Key</h2><table border="1" cellspacing="0" cellpadding="6"><tr><th>#</th><th>Key</th><th>Explanation</th></tr>'+QUIZ.map(function(q){ var k=(q.type==='tf')?(q.answer?'True':'False'):(q.type==='match')?q.options[q.answer]:String.fromCharCode(65+q.answer)+'. '+q.choices[q.answer]; return '<tr><td>'+q.id+'</td><td>'+k+'</td><td>'+q.exp+'</td></tr>' }).join('')+'</table></body></html>');
+  });
+  // open-ended
+  $('#saveOpen').addEventListener('click', function(){ var data={}; OPEN.forEach(function(_,i){data['o'+(i+1)]=$('#o'+(i+1)).value.trim()}); save('w1_open', JSON.stringify(data)); $('#openFeedback').textContent='Saved!'; setTimeout(function(){ $('#openFeedback').textContent='' },1200) });
+  $('#clearOpen').addEventListener('click', function(){ save('w1_open',''); renderOpen() });
+  // hands-on
+  $('#checkHands').addEventListener('click', function(){
+    var ok=0, total=LAB.length+AGREE.length;
+    LAB.forEach(function(t,i){ if($('#labSel'+i).value===t.expect) ok++ });
+    AGREE.forEach(function(t,i){ if($('#ag'+i).value===t.key) ok++ });
+    var pct=Math.round(ok/total*100);
+    $('#handsFeedback').innerHTML='<span class="'+(pct>=80?'ok':'bad')+'">Activity score: '+ok+'/'+total+' ('+pct+'%)</span>';
+    save('w1_hands', JSON.stringify({ok:ok,total:total,pct:pct,time:now()}));
+  });
+  $('#resetHands').addEventListener('click', function(){ renderLab(); renderAgree(); $('#handsFeedback').textContent=''; save('w1_hands','') });
+  // report downloads
+  $('#downloadCSV').addEventListener('click', function(){
+    var q=JSON.parse(load('w1_quiz')||'{}'), h=JSON.parse(load('w1_hands')||'{}'), name=load('w1_studentName')||'Student';
+    var csv='\ufeffField,Value\n'+'Name,'+name+'\n'+'Quiz Score,'+(q.score||0)+'/'+(q.total||20)+'\n'+'Quiz %,'+(q.pct||0)+'\n'+'Hands-on,'+(h.ok||0)+'/'+(h.total||10)+'\n'+'Hands-on %,'+(h.pct||0)+'\n';
+    dl('Week1_Grading_Report.csv','text/csv;charset=utf-8',csv);
+  });
+  $('#downloadDoc').addEventListener('click', function(){
+    var name=load('w1_studentName')||$('#studentName').value||'Student', no=load('w1_studentNo')||$('#studentNo').value||'—', grade=load('w1_grade')||$('#grade').value||'—';
+    var q=JSON.parse(load('w1_quiz')||'{}'), h=JSON.parse(load('w1_hands')||'{}'), o=JSON.parse(load('w1_open')||'{}');
+    var ans=Object.keys(o||{}).filter(function(k){return o[k]&&o[k].trim()}).length||0;
+    var html='<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><h2>ASMO Prep — Week 1 Grading Report</h2><p><strong>Name:</strong> '+name+' &nbsp; <strong>No.:</strong> '+no+' &nbsp; <strong>Grade:</strong> '+grade+'</p><p><strong>Date:</strong> '+now()+'</p><table border="1" cellspacing="0" cellpadding="6"><tr><th>Activity</th><th>Score / Status</th><th>Percentage</th></tr><tr><td>Pop Quiz (20)</td><td>'+(q.score||0)+'/'+(q.total||20)+'</td><td>'+(q.pct||0)+'%</td></tr><tr><td>Open-ended (10)</td><td>'+ans+'/10 saved</td><td>—</td></tr><tr><td>Hands-on Activity</td><td>'+(h.ok||0)+'/'+(h.total||10)+'</td><td>'+(h.pct||0)+'%</td></tr></table></body></html>';
+    dl('Week1_Grading_Report.doc','application/msword',html);
+  });
+  $('#resetAll').addEventListener('click', function(){ ['w1_studentName','w1_studentNo','w1_grade','w1_quiz','w1_open','w1_hands'].forEach(function(k){save(k,'')}); location.reload() });
+}
+
+/* ---------- init with error guard ---------- */
+function init(){
+  try{
+    renderSlides(); renderQuiz(); renderOpen(); renderLab(); renderAgree(); renderReport(); hookEvents();
+    // prefill identity
+    ['studentName','studentNo','grade'].forEach(function(id){ var el=$('#'+id); var v=load('w1_'+id); if(v) el.value=v });
+  }catch(err){
+    var box=$('#errorLog'); box.style.display='block';
+    box.textContent='Init error: '+(err&&err.message?err.message:err);
+  }
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
